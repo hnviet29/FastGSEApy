@@ -511,6 +511,8 @@ impl GSEAResult {
 
     pub fn prerank(&mut self, genes: &[String], metric: &[f64], gmt: &HashMap<&str, &[String]>) {
         // NOTE: input must not contain duplcated genes
+        self.indices.push((0..genes.len()).collect_vec());
+        self.rankings.push(metric.to_owned());
 
         let weighted_metric: Vec<f64> = metric.iter().map(|x| x.abs().powf(self.weight)).collect();
         // start to calculate
@@ -523,11 +525,14 @@ impl GSEAResult {
             // convert gene String --> Int
             let gtag = es.gene.isin(gset);
             let gidx = es.hit_index(&gtag);
+
             if gidx.len() > self.max_size || gidx.len() < self.min_size {
                 continue;
             }
+
             let tag_indicators: Vec<Vec<f64>> = gperm.par_iter().map(|de| de.isin(&gidx)).collect();
             let (ess, run_es) = es.enrichment_score_gene(&weighted_metric, &tag_indicators);
+
             let esnull: Vec<f64> = if ess.len() > 1 {
                 ess[1..].to_vec()
             } else {
@@ -549,8 +554,6 @@ impl GSEAResult {
             self.stat(&mut summ);
         }
         self.summaries = summ;
-        self.indices.push((0..genes.len()).collect_vec());
-        self.rankings.push(metric.to_owned());
         // let end4 = Instant::now();
         // println!("Statistical time: {:.2?}", end4.duration_since(end3));
     }
