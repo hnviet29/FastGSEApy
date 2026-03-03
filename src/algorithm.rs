@@ -9,7 +9,7 @@ use rayon::prelude::*;
 
 pub trait EnrichmentScoreTrait {
     /// get run es only
-    fn running_enrichment_score(&self, metric: &[f64], tag_indicator: &[f64]) -> Vec<f64>;
+    // fn running_enrichment_score(&self, metric: &[f64], tag_indicator: &[f64]) -> Vec<f64>;
     /// fast GSEA only ES value return
     fn fast_random_walk(&self, metric: &[f64], tag_indicator: &[f64]) -> f64;
     /// fast ssGSEA. only ES value return
