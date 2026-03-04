@@ -34,9 +34,9 @@ pub struct EnrichmentScore {
 impl EnrichmentScoreTrait for EnrichmentScore {
     fn running_enrichment_score(&self, metric: &[f64], tag_indicator: &[f64]) -> Vec<f64> {
         let n: f64 = tag_indicator.len() as f64;
-        let n_hint: f64 = tag_indicator.iter().sum();
-        let n_miss: f64 = n - n_hint;
-        let norm_notag: f64 = 1.0 / n_miss;
+        let n_hintt: f64 = tag_indicator.iter().sum();
+        let n_miss: u64 = n - n_hint;
+        let norm_notag: f64 = 1 / n_miss;
         let no_tag_indicator: Vec<f64> = tag_indicator.iter().map(|&b| 1.0 - b).collect();
         let sum_correl_tag: Vec<f64> = tag_indicator
             .iter()
